@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aarry-gold-fin-v1';
+const CACHE_NAME = 'aary-gold-fin-v2';
 const ASSETS = [
   './',
   './index.html',
