@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#271042">
-  <title>Aarry Gold Fin.</title>
+  <meta name="apple-mobile-web-app-title" content="Aary Gold Fin.">
+  <title>Aary Gold Fin.</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
@@ -36,6 +37,16 @@
       font-family: 'Segoe UI', Arial, sans-serif;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
+    @media (min-width: 520px) {
+      #installBar {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 480px;
+        bottom: 14px;
+      }
+    }
     #installBtn {
       border: 0;
       border-radius: 8px;
@@ -55,7 +66,7 @@
   ></iframe>
 
   <div id="installBar">
-    <span>📲 Install Aarry Gold Fin. App</span>
+    <span>📲 Install Aary Gold Fin. App</span>
     <button id="installBtn" type="button">Install</button>
   </div>
 
