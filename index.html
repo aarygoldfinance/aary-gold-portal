@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#271042">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Aary Gold Fin.">
   <title>Aary Gold Fin.</title>
   <link rel="manifest" href="./manifest.json">
@@ -51,15 +53,12 @@
       margin-bottom: 12px;
       overflow: visible;
     }
-
     .logo-svg {
       width: 180px;
       height: 165px;
       overflow: visible;
       filter: drop-shadow(0 0 12px rgba(245, 208, 97, 0.55));
     }
-
-    /* Full star+tail unit shoots fast upward, with tail coming from below */
     .bolt-unit {
       transform-box: fill-box;
       transform-origin: center;
@@ -69,7 +68,6 @@
     .bolt-left   { animation-delay: 0.16s; }
     .bolt-right  { animation-delay: 0.30s; }
 
-    /* Tail stretches behind the star as it rockets up */
     .tail-stream {
       transform-box: fill-box;
       transform-origin: top center;
@@ -123,53 +121,107 @@
     }
 
     @keyframes rocketShootUp {
-      0% {
-        transform: translateY(88px) scale(0.86);
-        opacity: 0;
-      }
-      16% {
-        opacity: 1;
-      }
-      76% {
-        transform: translateY(-46px) scale(1.04);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-96px) scale(0.95);
-        opacity: 0;
-      }
+      0% { transform: translateY(88px) scale(0.86); opacity: 0; }
+      16% { opacity: 1; }
+      76% { transform: translateY(-46px) scale(1.04); opacity: 1; }
+      100% { transform: translateY(-96px) scale(0.95); opacity: 0; }
     }
-
     @keyframes tailStretch {
-      0% {
-        transform: translateY(28px) scaleY(0.15);
-        opacity: 0.1;
-      }
-      35% {
-        transform: translateY(6px) scaleY(1.25);
-        opacity: 1;
-      }
-      80% {
-        transform: translateY(10px) scaleY(1.45);
-        opacity: 0.9;
-      }
-      100% {
-        transform: translateY(22px) scaleY(0.35);
-        opacity: 0;
-      }
+      0% { transform: translateY(28px) scaleY(0.15); opacity: 0.1; }
+      35% { transform: translateY(6px) scaleY(1.25); opacity: 1; }
+      80% { transform: translateY(10px) scaleY(1.45); opacity: 0.9; }
+      100% { transform: translateY(22px) scaleY(0.35); opacity: 0; }
     }
-
     @keyframes slide {
       0% { transform: translateX(-120%); }
       100% { transform: translateX(300%); }
     }
 
+    /* Offline / Slow Network Fallback Card */
+    #fallbackCard {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(18, 6, 32, 0.96);
+      backdrop-filter: blur(8px);
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    #fallbackCard.show { display: flex; }
+    .fallback-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: #240d3d;
+      border: 1px solid rgba(245, 208, 97, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      color: #f9f7ff;
+      text-align: center;
+    }
+    .fallback-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f5d061;
+      margin-bottom: 8px;
+    }
+    .fallback-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d7c9ee;
+      margin-bottom: 18px;
+    }
+    .fallback-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .btn-gold {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: #f5d061;
+      color: #1b0a2e;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-ghost {
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      color: #f9f7ff;
+      font-weight: 700;
+      font-size: 12.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .toast-msg {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #a7f3d0;
+      min-height: 18px;
+    }
+
+    /* Install Bar (Android + iOS Safari Hint) */
     #installBar {
       position: fixed;
       left: 12px;
       right: 12px;
       bottom: 12px;
-      z-index: 9999;
+      z-index: 9997;
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -192,13 +244,32 @@
         bottom: 14px;
       }
     }
+    .install-text {
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .install-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     #installBtn {
       border: 0;
       border-radius: 8px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       background: #f5d061;
       color: #1b0a2e;
       font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    #dismissInstallBtn {
+      border: 0;
+      background: transparent;
+      color: #cbb9e8;
+      font-size: 16px;
+      padding: 4px 6px;
       cursor: pointer;
     }
 
@@ -275,43 +346,156 @@
     <div class="secure-note">🔒 256-bit Secure Connection</div>
   </div>
 
+  <!-- Offline / Slow Network Fallback Card -->
+  <div id="fallbackCard" role="dialog" aria-live="polite" aria-label="Connection Issue">
+    <div class="fallback-box">
+      <div class="fallback-title">Connection Delayed or Offline</div>
+      <div id="fallbackDesc" class="fallback-desc">
+        Portal server response slow-ah irukku illaa internet cut aagirukku. Retry pannunga illaa helpline/UPI details use pannunga.
+      </div>
+      <div class="fallback-actions">
+        <button id="retryBtn" class="btn-gold" type="button">↻ Retry Portal</button>
+        <div class="btn-row">
+          <a class="btn-ghost" href="tel:8015832363">📞 Call Helpline</a>
+          <button id="copyUpiBtn" class="btn-ghost" type="button">📋 Copy UPI ID</button>
+        </div>
+      </div>
+      <div id="fallbackToast" class="toast-msg"></div>
+    </div>
+  </div>
+
   <iframe
     id="appFrame"
     src="https://script.google.com/macros/s/AKfycbweCbqpPeNeNyXN_sH_Am0bsZx_BIGn-QC21mkxxUzK5aVxSRl3XTaGCHHbhS6BzePo/exec"
     allow="clipboard-write"
     referrerpolicy="no-referrer-when-downgrade"
-    onload="hideSplash()"
+    onload="onFrameLoaded()"
+    onerror="showFallback('Portal load aagala. Internet connection check pannunga.')"
   ></iframe>
 
   <div id="installBar">
-    <span>📲 Install Aary Gold Fin. App</span>
-    <button id="installBtn" type="button">Install</button>
+    <span id="installText" class="install-text">📲 Install Aary Gold Fin. App</span>
+    <div class="install-controls">
+      <button id="installBtn" type="button">Install</button>
+      <button id="dismissInstallBtn" type="button" aria-label="Dismiss">✕</button>
+    </div>
   </div>
 
   <script>
-    let splashHidden = false;
-    function hideSplash() {
-      if (splashHidden) return;
-      splashHidden = true;
-      setTimeout(function () {
-        document.getElementById('splashScreen').classList.add('hide');
-      }, 300);
-    }
-    setTimeout(hideSplash, 8000);
+    const GPAY_UPI_ID = 'aarygoldfinancee@okicici';
+    const HELPLINE_PHONE = '8015832363';
+    const LOAD_TIMEOUT_MS = 12000;
 
+    const splash = document.getElementById('splashScreen');
+    const fallbackCard = document.getElementById('fallbackCard');
+    const fallbackDesc = document.getElementById('fallbackDesc');
+    const fallbackToast = document.getElementById('fallbackToast');
+    const appFrame = document.getElementById('appFrame');
+
+    let frameLoaded = false;
+    let loadTimer = setTimeout(function () {
+      if (!frameLoaded) {
+        showFallback('Server slow-ah irukku (12s+ over). Retry pannunga.');
+      }
+    }, LOAD_TIMEOUT_MS);
+
+    function hideSplash() {
+      splash.classList.add('hide');
+    }
+
+    function showFallback(msg) {
+      if (msg) fallbackDesc.textContent = msg;
+      hideSplash();
+      fallbackCard.classList.add('show');
+    }
+
+    function hideFallback() {
+      fallbackCard.classList.remove('show');
+      fallbackToast.textContent = '';
+    }
+
+    function onFrameLoaded() {
+      frameLoaded = true;
+      clearTimeout(loadTimer);
+      hideFallback();
+      setTimeout(hideSplash, 250);
+    }
+
+    document.getElementById('retryBtn').addEventListener('click', function () {
+      frameLoaded = false;
+      hideFallback();
+      splash.classList.remove('hide');
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(function () {
+        if (!frameLoaded) {
+          showFallback('Still taking long. Network check panni thirumba try pannunga.');
+        }
+      }, LOAD_TIMEOUT_MS);
+
+      const baseSrc = appFrame.src.split('?')[0];
+      appFrame.src = baseSrc + '?t=' + Date.now();
+    });
+
+    document.getElementById('copyUpiBtn').addEventListener('click', async function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(GPAY_UPI_ID);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = GPAY_UPI_ID;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        fallbackToast.textContent = 'UPI copied: ' + GPAY_UPI_ID + ' (Helpline: ' + HELPLINE_PHONE + ')';
+      } catch (e) {
+        fallbackToast.textContent = 'UPI: ' + GPAY_UPI_ID;
+      }
+    });
+
+    window.addEventListener('offline', function () {
+      showFallback('You are offline. Internet connect pannittu Retry click pannunga.');
+    });
+
+    window.addEventListener('online', function () {
+      if (!frameLoaded) {
+        document.getElementById('retryBtn').click();
+      }
+    });
+
+    // Service Worker registration with update check
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+        navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          reg.update().catch(function () {});
+        }).catch(function () {});
       });
     }
 
+    // Android Install Prompt + iOS Safari Install Hint
     let deferredPrompt = null;
     const bar = document.getElementById('installBar');
     const btn = document.getElementById('installBtn');
+    const installText = document.getElementById('installText');
+    const dismissBtn = document.getElementById('dismissInstallBtn');
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const dismissedKey = 'agf_install_dismissed_v2';
+
+    if (isIos && !isStandalone && !sessionStorage.getItem(dismissedKey)) {
+      installText.innerHTML = '📲 iPhone/iPad: Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>';
+      btn.style.display = 'none';
+      bar.style.display = 'flex';
+    }
 
     window.addEventListener('beforeinstallprompt', function (e) {
+      if (sessionStorage.getItem(dismissedKey)) return;
       e.preventDefault();
       deferredPrompt = e;
+      installText.textContent = '📲 Install Aary Gold Fin. App';
+      btn.style.display = 'inline-block';
       bar.style.display = 'flex';
     });
 
@@ -320,6 +504,11 @@
       deferredPrompt.prompt();
       await deferredPrompt.userChoice;
       deferredPrompt = null;
+      bar.style.display = 'none';
+    });
+
+    dismissBtn.addEventListener('click', function () {
+      sessionStorage.setItem(dismissedKey, '1');
       bar.style.display = 'none';
     });
   </script>
