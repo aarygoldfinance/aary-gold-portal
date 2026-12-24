@@ -42,15 +42,15 @@
     }
 
     .emblem-ring {
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(245, 208, 97, 0.1);
+      background: rgba(245, 208, 97, 0.08);
       border: 2px solid rgba(245, 208, 97, 0.45);
-      box-shadow: 0 0 32px rgba(245, 208, 97, 0.24);
+      box-shadow: 0 0 34px rgba(245, 208, 97, 0.22);
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
@@ -63,34 +63,34 @@
       border: 2px solid transparent;
       border-top-color: #f5d061;
       border-right-color: rgba(245, 208, 97, 0.4);
-      animation: spin 1.2s linear infinite;
+      animation: spin 1.4s linear infinite;
     }
 
-    .shooting-stars-svg {
-      width: 66px;
-      height: 66px;
+    .logo-svg {
+      width: 92px;
+      height: 92px;
       position: relative;
       z-index: 1;
-      filter: drop-shadow(0 0 10px rgba(255, 231, 153, 0.65));
+      filter: drop-shadow(0 0 10px rgba(245, 208, 97, 0.55));
     }
 
-    .star-group {
+    .star-outline {
       transform-box: fill-box;
       transform-origin: center;
-      animation: starShoot 1.8s ease-in-out infinite;
+      animation: starRise 2.1s ease-in-out infinite;
     }
-    .star-1 { animation-delay: 0s; }
-    .star-2 { animation-delay: 0.45s; }
-    .star-3 { animation-delay: 0.9s; }
+    .center-star { animation-delay: 0s; }
+    .left-star { animation-delay: 0.35s; }
+    .right-star { animation-delay: 0.7s; }
 
-    .star-trail {
-      stroke-dasharray: 48;
-      stroke-dashoffset: 48;
-      animation: trailSweep 1.8s ease-in-out infinite;
+    .streak {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: streakShoot 2.1s ease-in-out infinite;
     }
-    .star-1 .star-trail { animation-delay: 0s; }
-    .star-2 .star-trail { animation-delay: 0.45s; }
-    .star-3 .star-trail { animation-delay: 0.9s; }
+    .center-streak { animation-delay: 0.1s; }
+    .left-streak { animation-delay: 0.45s; }
+    .right-streak { animation-delay: 0.8s; }
 
     .brand-name {
       font-size: 20px;
@@ -136,14 +136,14 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes starShoot {
-      0%, 100% { transform: translate(0, 0) scale(0.92); opacity: 0.65; }
-      50% { transform: translate(2.5px, -2.5px) scale(1.08); opacity: 1; }
+    @keyframes starRise {
+      0%, 100% { transform: translateY(2px) scale(0.96); opacity: 0.72; }
+      50% { transform: translateY(-4px) scale(1.06); opacity: 1; }
     }
-    @keyframes trailSweep {
-      0% { stroke-dashoffset: 48; opacity: 0.15; }
-      45% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: -48; opacity: 0.15; }
+    @keyframes streakShoot {
+      0% { transform: scaleY(0.35) translateY(-2px); opacity: 0.25; }
+      50% { transform: scaleY(1.12) translateY(3px); opacity: 1; }
+      100% { transform: scaleY(0.35) translateY(-2px); opacity: 0.25; }
     }
     @keyframes slide {
       0% { transform: translateX(-120%); }
@@ -190,46 +190,58 @@
 
     @media (prefers-reduced-motion: reduce) {
       .emblem-ring::after,
-      .star-group,
-      .star-trail,
+      .star-outline,
+      .streak,
       .progress-bar {
         animation: none !important;
       }
-      .star-trail { stroke-dashoffset: 0; opacity: 0.9; }
     }
   </style>
 </head>
 <body>
   <div id="splashScreen">
     <div class="emblem-ring">
-      <svg class="shooting-stars-svg" viewBox="0 0 72 72" fill="none" aria-label="3 Shooting Stars Logo">
+      <svg class="logo-svg" viewBox="0 0 120 120" fill="none" aria-label="Aary Gold Shooting Stars Logo">
         <defs>
-          <linearGradient id="goldGrad" x1="10" y1="62" x2="62" y2="10" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#c69214"/>
-            <stop offset="55%" stop-color="#f5d061"/>
-            <stop offset="100%" stop-color="#fff3bf"/>
+          <linearGradient id="goldStroke" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffe999"/>
+            <stop offset="50%" stop-color="#e5b842"/>
+            <stop offset="100%" stop-color="#b98617"/>
+          </linearGradient>
+          <linearGradient id="streakFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5d061" stop-opacity="0.95"/>
+            <stop offset="70%" stop-color="#d4a024" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#d4a024" stop-opacity="0"/>
           </linearGradient>
         </defs>
 
-        <!-- Star 1 (Top-Right) -->
-        <g class="star-group star-1">
-          <path class="star-trail" d="M24 34 L48 16" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M51 13 L52.8 17.2 L57.4 17.6 L53.9 20.6 L55 25.1 L51 22.7 L47 25.1 L48.1 20.6 L44.6 17.6 L49.2 17.2 Z" fill="url(#goldGrad)"/>
-        </g>
+        <!-- Left Star -->
+        <path class="star-outline left-star"
+          d="M31 31 L36.2 41.6 L47.9 43.3 L39.4 51.6 L41.4 63.2 L31 57.7 L20.6 63.2 L22.6 51.6 L14.1 43.3 L25.8 41.6 Z"
+          stroke="url(#goldStroke)" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Left Streaks -->
+        <path class="streak left-streak" d="M24.5 68 L24.5 104" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="streak left-streak" d="M37.5 68 L37.5 98" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
 
-        <!-- Star 2 (Center) -->
-        <g class="star-group star-2">
-          <path class="star-trail" d="M14 48 L36 31" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M39 28.5 L40.5 32 L44.3 32.4 L41.4 34.9 L42.3 38.6 L39 36.6 L35.7 38.6 L36.6 34.9 L33.7 32.4 L37.5 32 Z" fill="#ffe799"/>
-        </g>
+        <!-- Center Big Star -->
+        <path class="star-outline center-star"
+          d="M60 10 L67.6 25.4 L84.6 27.9 L72.3 39.9 L75.2 56.8 L60 48.8 L44.8 56.8 L47.7 39.9 L35.4 27.9 L52.4 25.4 Z"
+          stroke="url(#goldStroke)" stroke-width="3.8" stroke-linejoin="round"/>
+        <!-- Center Streaks -->
+        <path class="streak center-streak" d="M51 61 L51 112" stroke="url(#streakFade)" stroke-width="2.8" stroke-linecap="round"/>
+        <path class="streak center-streak" d="M60 60 L60 106" stroke="url(#streakFade)" stroke-width="3.2" stroke-linecap="round"/>
+        <path class="streak center-streak" d="M69 61 L69 112" stroke="url(#streakFade)" stroke-width="2.8" stroke-linecap="round"/>
 
-        <!-- Star 3 (Bottom-Left) -->
-        <g class="star-group star-3">
-          <path class="star-trail" d="M11 60 L27 48" stroke="url(#goldGrad)" stroke-width="2.1" stroke-linecap="round"/>
-          <path d="M29.5 46 L30.7 48.8 L33.8 49.1 L31.4 51.1 L32.1 54.1 L29.5 52.5 L26.9 54.1 L27.6 51.1 L25.2 49.1 L28.3 48.8 Z" fill="#f5d061"/>
-        </g>
+        <!-- Right Star -->
+        <path class="star-outline right-star"
+          d="M89 35 L93.7 44.5 L104.2 46 L96.6 53.4 L98.4 63.8 L89 58.9 L79.6 63.8 L81.4 53.4 L73.8 46 L84.3 44.5 Z"
+          stroke="url(#goldStroke)" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Right Streaks -->
+        <path class="streak right-streak" d="M83 69 L83 102" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="streak right-streak" d="M95 69 L95 97" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
     </div>
+
     <div class="brand-name">Aary Gold Finance</div>
     <div class="brand-sub">Securing your Gold Loan Portal...</div>
     <div class="progress-track">
