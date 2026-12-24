@@ -41,58 +41,43 @@
       pointer-events: none;
     }
 
-    .emblem-ring {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
+    /* No circle - clean open stage for fast upward shooting stars */
+    .star-stage {
+      width: 190px;
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(245, 208, 97, 0.08);
-      border: 2px solid rgba(245, 208, 97, 0.45);
-      box-shadow: 0 0 34px rgba(245, 208, 97, 0.22);
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
-    }
-    .emblem-ring::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: #f5d061;
-      border-right-color: rgba(245, 208, 97, 0.4);
-      animation: spin 1.6s linear infinite;
+      margin-bottom: 12px;
+      overflow: visible;
     }
 
     .logo-svg {
-      width: 98px;
-      height: 98px;
-      position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 0 10px rgba(245, 208, 97, 0.55));
+      width: 180px;
+      height: 165px;
+      overflow: visible;
+      filter: drop-shadow(0 0 12px rgba(245, 208, 97, 0.55));
     }
 
-    /* Stars rise upward */
-    .star-outline {
+    /* Full star+tail unit shoots fast upward, with tail coming from below */
+    .bolt-unit {
       transform-box: fill-box;
       transform-origin: center;
-      animation: starLaunchUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: rocketShootUp 1.05s cubic-bezier(0.18, 0.88, 0.32, 1) infinite;
     }
-    .center-star { animation-delay: 0s; }
-    .left-star { animation-delay: 0.22s; }
-    .right-star { animation-delay: 0.42s; }
+    .bolt-center { animation-delay: 0s; }
+    .bolt-left   { animation-delay: 0.16s; }
+    .bolt-right  { animation-delay: 0.30s; }
 
-    /* Lines grow downward behind the rising stars */
-    .streak {
+    /* Tail stretches behind the star as it rockets up */
+    .tail-stream {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: streakTrailDown 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: tailStretch 1.05s cubic-bezier(0.18, 0.88, 0.32, 1) infinite;
     }
-    .center-streak { animation-delay: 0.14s; }
-    .left-streak { animation-delay: 0.36s; }
-    .right-streak { animation-delay: 0.56s; }
+    .bolt-center .tail-stream { animation-delay: 0s; }
+    .bolt-left   .tail-stream { animation-delay: 0.16s; }
+    .bolt-right  .tail-stream { animation-delay: 0.30s; }
 
     .brand-name {
       font-size: 20px;
@@ -122,7 +107,7 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #c69214, #f5d061, #ffe799);
-      animation: slide 1.3s ease-in-out infinite;
+      animation: slide 1.15s ease-in-out infinite;
     }
     .secure-note {
       display: inline-flex;
@@ -137,41 +122,39 @@
       font-weight: 700;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    @keyframes starLaunchUp {
+    @keyframes rocketShootUp {
       0% {
-        transform: translateY(18px) scale(0.82);
+        transform: translateY(88px) scale(0.86);
         opacity: 0;
       }
-      22% {
+      16% {
         opacity: 1;
       }
-      72% {
-        transform: translateY(-16px) scale(1.06);
+      76% {
+        transform: translateY(-46px) scale(1.04);
         opacity: 1;
       }
       100% {
-        transform: translateY(-28px) scale(0.92);
+        transform: translateY(-96px) scale(0.95);
         opacity: 0;
       }
     }
 
-    @keyframes streakTrailDown {
+    @keyframes tailStretch {
       0% {
-        transform: translateY(12px) scaleY(0.05);
-        opacity: 0;
+        transform: translateY(28px) scaleY(0.15);
+        opacity: 0.1;
       }
-      28% {
-        transform: translateY(2px) scaleY(0.65);
-        opacity: 0.9;
-      }
-      75% {
+      35% {
         transform: translateY(6px) scaleY(1.25);
         opacity: 1;
       }
+      80% {
+        transform: translateY(10px) scaleY(1.45);
+        opacity: 0.9;
+      }
       100% {
-        transform: translateY(16px) scaleY(0.25);
+        transform: translateY(22px) scaleY(0.35);
         opacity: 0;
       }
     }
@@ -220,9 +203,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .emblem-ring::after,
-      .star-outline,
-      .streak,
+      .bolt-unit,
+      .tail-stream,
       .progress-bar {
         animation: none !important;
       }
@@ -231,45 +213,57 @@
 </head>
 <body>
   <div id="splashScreen">
-    <div class="emblem-ring">
-      <svg class="logo-svg" viewBox="0 0 120 120" fill="none" aria-label="Aary Gold Shooting Stars Logo">
+    <div class="star-stage">
+      <svg class="logo-svg" viewBox="0 0 220 210" fill="none" aria-label="3 Shooting Stars Logo">
         <defs>
-          <linearGradient id="goldStroke" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffe999"/>
-            <stop offset="50%" stop-color="#e5b842"/>
-            <stop offset="100%" stop-color="#b98617"/>
+          <linearGradient id="goldStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0a8"/>
+            <stop offset="50%" stop-color="#e8bc46"/>
+            <stop offset="100%" stop-color="#b98518"/>
           </linearGradient>
-          <linearGradient id="streakFade" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="goldTailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#f5d061" stop-opacity="0.98"/>
-            <stop offset="68%" stop-color="#d4a024" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#d4a024" stop-opacity="0"/>
+            <stop offset="55%" stop-color="#d8a328" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#d8a328" stop-opacity="0"/>
           </linearGradient>
         </defs>
 
-        <!-- Left Star -->
-        <path class="star-outline left-star"
-          d="M31 35 L36.2 45.6 L47.9 47.3 L39.4 55.6 L41.4 67.2 L31 61.7 L20.6 67.2 L22.6 55.6 L14.1 47.3 L25.8 45.6 Z"
-          stroke="url(#goldStroke)" stroke-width="3.2" stroke-linejoin="round"/>
-        <!-- Left Streaks -->
-        <path class="streak left-streak" d="M24.5 72 L24.5 108" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="streak left-streak" d="M37.5 72 L37.5 102" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- LEFT SHOOTING STAR (2 tapered tails) -->
+        <g class="bolt-unit bolt-left">
+          <path
+            d="M46 46 L52.4 59.2 L67 61.3 L56.5 71.6 L59 86.2 L46 79.3 L33 86.2 L35.5 71.6 L25 61.3 L39.6 59.2 Z"
+            stroke="url(#goldStarGrad)" stroke-width="4.2" stroke-linejoin="round"
+          />
+          <g class="tail-stream">
+            <path d="M37.5 94 C36.2 118 37.2 146 37.5 174 C37.8 146 38.8 118 37.5 94 Z" fill="url(#goldTailGrad)"/>
+            <path d="M54.5 94 C53.2 115 54.2 138 54.5 162 C54.8 138 55.8 115 54.5 94 Z" fill="url(#goldTailGrad)"/>
+          </g>
+        </g>
 
-        <!-- Center Big Star -->
-        <path class="star-outline center-star"
-          d="M60 16 L67.6 31.4 L84.6 33.9 L72.3 45.9 L75.2 62.8 L60 54.8 L44.8 62.8 L47.7 45.9 L35.4 33.9 L52.4 31.4 Z"
-          stroke="url(#goldStroke)" stroke-width="3.8" stroke-linejoin="round"/>
-        <!-- Center Streaks -->
-        <path class="streak center-streak" d="M51 67 L51 116" stroke="url(#streakFade)" stroke-width="2.8" stroke-linecap="round"/>
-        <path class="streak center-streak" d="M60 66 L60 112" stroke="url(#streakFade)" stroke-width="3.2" stroke-linecap="round"/>
-        <path class="streak center-streak" d="M69 67 L69 116" stroke="url(#streakFade)" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- CENTER SHOOTING STAR (3 tapered tails) -->
+        <g class="bolt-unit bolt-center">
+          <path
+            d="M110 14 L119.8 34 L141.8 37.2 L125.9 52.7 L129.6 74.6 L110 64.3 L90.4 74.6 L94.1 52.7 L78.2 37.2 L100.2 34 Z"
+            stroke="url(#goldStarGrad)" stroke-width="5" stroke-linejoin="round"
+          />
+          <g class="tail-stream">
+            <path d="M96.5 82 C94.8 114 96 150 96.5 188 C97 150 98.2 114 96.5 82 Z" fill="url(#goldTailGrad)"/>
+            <path d="M110 81 C108 112 109.4 146 110 180 C110.6 146 112 112 110 81 Z" fill="url(#goldTailGrad)"/>
+            <path d="M123.5 82 C121.8 114 123 150 123.5 188 C124 150 125.2 114 123.5 82 Z" fill="url(#goldTailGrad)"/>
+          </g>
+        </g>
 
-        <!-- Right Star -->
-        <path class="star-outline right-star"
-          d="M89 39 L93.7 48.5 L104.2 50 L96.6 57.4 L98.4 67.8 L89 62.9 L79.6 67.8 L81.4 57.4 L73.8 50 L84.3 48.5 Z"
-          stroke="url(#goldStroke)" stroke-width="3.2" stroke-linejoin="round"/>
-        <!-- Right Streaks -->
-        <path class="streak right-streak" d="M83 73 L83 106" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="streak right-streak" d="M95 73 L95 101" stroke="url(#streakFade)" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- RIGHT SHOOTING STAR (2 tapered tails) -->
+        <g class="bolt-unit bolt-right">
+          <path
+            d="M174 50 L180.4 63.2 L195 65.3 L184.5 75.6 L187 90.2 L174 83.3 L161 90.2 L163.5 75.6 L153 65.3 L167.6 63.2 Z"
+            stroke="url(#goldStarGrad)" stroke-width="4.2" stroke-linejoin="round"
+          />
+          <g class="tail-stream">
+            <path d="M165.5 98 C164.2 120 165.2 146 165.5 170 C165.8 146 166.8 120 165.5 98 Z" fill="url(#goldTailGrad)"/>
+            <path d="M182.5 98 C181.2 118 182.2 140 182.5 160 C182.8 140 183.8 118 182.5 98 Z" fill="url(#goldTailGrad)"/>
+          </g>
+        </g>
       </svg>
     </div>
 
@@ -331,4 +325,3 @@
   </script>
 </body>
 </html>
-```[cite: 6]
