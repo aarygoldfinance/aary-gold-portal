@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body, iframe {
       margin: 0;
       padding: 0;
@@ -239,8 +239,7 @@
         left: 50%;
         right: auto;
         transform: translateX(-50%);
-        width: calc(100% - 24px);
-        max-width: 480px;
+        width: min(480px, calc(100% - 24px));
         bottom: 14px;
       }
     }
@@ -351,7 +350,7 @@
     <div class="fallback-box">
       <div class="fallback-title">Connection Delayed or Offline</div>
       <div id="fallbackDesc" class="fallback-desc">
-        Portal server response slow-ah irukku illaa internet cut aagirukku. Retry pannunga illaa helpline/UPI details use pannunga.
+        Unable to load the portal right now. Please check your internet connection, retry, or use the helpline and UPI details below.
       </div>
       <div class="fallback-actions">
         <button id="retryBtn" class="btn-gold" type="button">↻ Retry Portal</button>
@@ -370,7 +369,7 @@
     allow="clipboard-write"
     referrerpolicy="no-referrer-when-downgrade"
     onload="onFrameLoaded()"
-    onerror="showFallback('Portal load aagala. Internet connection check pannunga.')"
+    onerror="showFallback('Unable to load the portal. Please check your internet connection.')"
   ></iframe>
 
   <div id="installBar">
@@ -395,7 +394,7 @@
     let frameLoaded = false;
     let loadTimer = setTimeout(function () {
       if (!frameLoaded) {
-        showFallback('Server slow-ah irukku (12s+ over). Retry pannunga.');
+        showFallback('Server is slow (12s+ over). Please retry.');
       }
     }, LOAD_TIMEOUT_MS);
 
@@ -428,7 +427,7 @@
       clearTimeout(loadTimer);
       loadTimer = setTimeout(function () {
         if (!frameLoaded) {
-          showFallback('Still taking long. Network check panni thirumba try pannunga.');
+          showFallback('Still taking too long. Please check your network and try again.');
         }
       }, LOAD_TIMEOUT_MS);
 
@@ -455,7 +454,7 @@
     });
 
     window.addEventListener('offline', function () {
-      showFallback('You are offline. Internet connect pannittu Retry click pannunga.');
+      showFallback('You are offline. Please reconnect to the internet and tap Retry.');
     });
 
     window.addEventListener('online', function () {
